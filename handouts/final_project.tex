@@ -295,6 +295,9 @@ The normal/displacement map filtering methods LEAN/LEADR~\cite{Olano:2010:LM,Dup
 \paragraph{Abusing RT cores.}
 RT cores have been recently used for non-ray-tracing tasks such as nearest neighbor search~\cite{Zhu:2022:RAN}, database query~\cite{Shi:2024:RBD}, and clustering~\cite{Nagarajan:2023:RAD}. Can you think of other applications of RT cores that are not exactly ray tracing? A few random ideas: generalized winding number calculation~\cite{Barill:2018:FWN}, fast smoothed distance computation~\cite{Madan:2022:FES}, 2D vector graphics rendering, and attention mechanism.
 
+\paragraph{Abusing tensor cores.}
+Other than neural networks, are there any ways we can use tensor cores in a rendering pipeline? Many things we do in a graphics pipelines are matrix transformations which can likely be computed using tensor cores. How do we restructure the graphics pipeline to maximize the use of tensor cores?
+
 \paragraph{Fixed-point or float16 rendering.}
 Rendering is typically done in 32-bit or 64-bit floating point. What if we do it using fixed-point? (Certain mobile hardware may require so.) What if we do it using lower precision like float16 or even float8? (Modern GPUs now support float16 or float8 computation.) Do we need to change anything in the rendering pipelines to accomodate? Do we need adaptive precision?
 
