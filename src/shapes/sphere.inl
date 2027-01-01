@@ -264,5 +264,5 @@ ShadingInfo compute_shading_info_op::operator()(const Sphere &sphere) const {
     return ShadingInfo{vertex.st,
                        shading_frame,
                        1 / sphere.radius, /* mean curvature */
-                       (length(dpdu) + length(dpdv)) / 2};
+                       min(length(dpdu), length(dpdv))};
 }

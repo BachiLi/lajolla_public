@@ -164,5 +164,5 @@ ShadingInfo compute_shading_info_op::operator()(const TriangleMesh &mesh) const 
     Vector3 bitangent = normalize(cross(shading_normal, tangent));
     Frame shading_frame(tangent, bitangent, shading_normal);
     return ShadingInfo{uv, shading_frame, mean_curvature,
-                       max(length(dpdu), length(dpdv)) /* inv_uv_size */};
+                       min(length(dpdu), length(dpdv)) /* inv_uv_size */};
 }

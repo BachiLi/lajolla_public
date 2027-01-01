@@ -21,7 +21,7 @@
 
     <!-- Reflector -->
     <shape type="ply">
-        <string name="filename" value="bands.ply"/>
+        <string name="filename" value="spheres.ply"/>
         <transform name="toWorld"><translate x="-1.125"/></transform>
         <bsdf type="roughplastic">
             <rgb name="diffuseReflectance" value="0,0,0"/>

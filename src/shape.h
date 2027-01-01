@@ -14,7 +14,7 @@ struct PathVertex;
 struct ShadingInfo {
     Vector2 uv; // UV coordinates for texture mapping
     Frame shading_frame; // the coordinate basis for shading
-    Real mean_curvature; // 0.5 * (dN/du + dN/dv)
+    Real mean_curvature; // 0.5 * (dN/ds + dN/dt), assuming s & t are orthonormal basis.
     // Stores min(length(dp/du), length(dp/dv)), for ray differentials.
     Real inv_uv_size;
 };
