@@ -37,8 +37,8 @@ build/
 # Embree binaries
 !embree/bin/*
 !embree/lib-linux/*
-!embree/lib-macos/*
-!embree/lib-macos/arm64/*
+!embree/lib-macos-arm/*.dylib
+!embree/lib-macos-intel/*.dylib
 !embree/lib-win32/*
 
 # obj files in scenes directory
