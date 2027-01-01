@@ -225,10 +225,12 @@ Spectrum path_tracing(const Scene &scene,
         Vector3 dir_bsdf = bsdf_sample.dir_out;
         // Update ray differentials & eta_scale
         ray_diff.radius = vertex.ray_radius;
+        Real mean_curvature = dot(dir_view, vertex.shading_frame.n) >= 0
+            ? vertex.mean_curvature : -vertex.mean_curvature;
         if (bsdf_sample.eta == 0) {
-            ray_diff.spread = reflect(ray_diff, vertex.mean_curvature, bsdf_sample.roughness);
+            ray_diff.spread = reflect(ray_diff, mean_curvature, bsdf_sample.roughness);
         } else {
-            ray_diff.spread = refract(ray_diff, vertex.mean_curvature, bsdf_sample.eta, bsdf_sample.roughness);
+            ray_diff.spread = refract(ray_diff, mean_curvature, bsdf_sample.eta, bsdf_sample.roughness);
             eta_scale /= (bsdf_sample.eta * bsdf_sample.eta);
         }
 

@@ -38,7 +38,7 @@ Image3 aux_render(const Scene &scene) {
                         Real kappa = vertex->mean_curvature;
                         color = Vector3{kappa, kappa, kappa};
                     } else if (scene.options.integrator == Integrator::RayDifferential) {
-                        color = Vector3{ray_diff.radius, ray_diff.spread, Real(0)};
+                        color = Vector3{vertex->ray_radius, ray_diff.spread, Real(0)};
                     } else if (scene.options.integrator == Integrator::MipmapLevel) {
                         const Material &mat = scene.materials[vertex->material_id];
                         const TextureSpectrum &texture = get_texture(mat);
