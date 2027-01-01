@@ -6,10 +6,10 @@ find_path(EMBREE_INCLUDE_PATH embree4/rtcore.h
 
 if (APPLE)
     if ("arm64" STREQUAL CMAKE_SYSTEM_PROCESSOR)
-    set(EMBREE_LIBRARY_DIR ${CMAKE_SOURCE_DIR}/embree/lib-macos/arm64)
+    set(EMBREE_LIBRARY_DIR ${CMAKE_SOURCE_DIR}/embree/lib-macos-arm)
     message("-- Detected Apple Silicon (using Embree for arm64)")
     else ()
-    set(EMBREE_LIBRARY_DIR ${CMAKE_SOURCE_DIR}/embree/lib-macos)
+    set(EMBREE_LIBRARY_DIR ${CMAKE_SOURCE_DIR}/embree/lib-macos-intel)
     endif ()
 find_library(EMBREE_LIBRARY NAMES embree4 PATHS
     ${EMBREE_LIBRARY_DIR}
