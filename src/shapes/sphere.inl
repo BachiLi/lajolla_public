@@ -241,28 +241,21 @@ void init_sampling_dist_op::operator()(Sphere &sphere) const {
 }
 
 ShadingInfo compute_shading_info_op::operator()(const Sphere &sphere) const {
-    // To compute the shading frame, we use the geometry normal as normal,
-    // and dpdu as one of the tangent vector. 
-    // We use the azimuthal angle as u, and the elevation as v, 
-    // thus the point p on sphere and u, v has the following relationship:
-    // p = center + {r * cos(u) * sin(v), r * sin(u) * sin(v), r * cos(v)}
-    // thus dpdu = {-r * sin(u) * sin(v), r * cos(u) * sin(v), 0}
-    //      dpdv = { r * cos(u) * cos(v), r * sin(u) * cos(v), - r * sin(v)}
-    Vector3 dpdu{-sphere.radius * sin(vertex.st[0]) * sin(vertex.st[1]),
-                  sphere.radius * cos(vertex.st[0]) * sin(vertex.st[1]),
-                 Real(0)};
-    Vector3 dpdv{ sphere.radius * cos(vertex.st[0]) * cos(vertex.st[1]),
-                  sphere.radius * sin(vertex.st[0]) * cos(vertex.st[1]),
-                 -sphere.radius * sin(vertex.st[1])};
-    // dpdu may not be orthogonal to shading normal:
-    // subtract the projection of shading_normal onto dpdu to make them orthogonal
-    Vector3 tangent = normalize(
-        dpdu - vertex.geometric_normal * dot(vertex.geometric_normal, dpdu));
-    Frame shading_frame(tangent,
-                        normalize(cross(vertex.geometric_normal, tangent)),
-                        vertex.geometric_normal);
-    return ShadingInfo{vertex.st,
-                       shading_frame,
-                       1 / sphere.radius, /* mean curvature */
-                       min(length(dpdu), length(dpdv))};
+    // Invert the spherical coordinates:
+    // u = atan2(n.z, n.x) / (2 pi) and v = acos(n.y) / pi.
+    // dp/du = 2 pi r (-n.z, 0, n.x)
+    // |dp/dv| = pi r
+    const Vector3 &n = vertex.geometric_normal;
+    Vector3 azimuth{-n.z, Real(0), n.x};
+    Real sin_theta = length(azimuth);
+    Frame shading_frame;
+    if (sin_theta > 0) {
+        Vector3 tangent = azimuth / sin_theta;
+        shading_frame = Frame(tangent, cross(n, tangent), n);
+    } else {
+        // Singularity
+        shading_frame = Frame(n);
+    }
+    Real inv_uv_size = sphere.radius * min(c_TWOPI * sin_theta, c_PI);
+    return ShadingInfo{vertex.st, shading_frame, 1 / sphere.radius, inv_uv_size};
 }
