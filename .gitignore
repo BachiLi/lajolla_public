@@ -37,7 +37,7 @@ build/
 # Embree binaries
 !embree/bin/*
 !embree/lib-linux/*
-!embree/lib-macos-arm/*.dylib
+!embree/lib-macos-arm64/*.dylib
 !embree/lib-macos-intel/*.dylib
 !embree/lib-win32/*
 
