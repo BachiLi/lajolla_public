@@ -28,8 +28,11 @@ struct Ray {
 struct RayDifferential {
     // Radius is approximately (length(dp/dx) + length(dp/dy)) / 2
     // Spread is approximately (length(dd/dx) + length(dd/dy)) / 2
+    // They are signed: radius changes sign whenever it passes
+    // the focal point, and spread is the derivative of the signed radius
+    // traveled along the ray (dr/dt).
     // p is ray position, d is ray direction.
-    Real radius = 0, spread = 0; // The units are pixels.
+    Real radius = 0, spread = 0;
 };
 
 /// These functions propagate the ray differential information.
@@ -54,7 +57,7 @@ inline Real reflect(const RayDifferential &r,
 /// Update the spread (dd/dx) of a ray differential by scattering over a refractive surface.
 /// The Renderman reference https://graphics.pixar.com/library/RendermanTog2018/paper.pdf
 /// did not specify how they propagate ray differentials through the refraction.
-/// We can derive this from Snell's law.
+/// We can derive this from Snell-Descartes's law.
 /// Since sin(theta_i) = eta * sin(theta_o)
 /// from small angle approximation we have
 /// theta_o \approx 1/eta theta_i

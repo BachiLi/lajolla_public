@@ -71,7 +71,7 @@ inline T lookup(const Mipmap<T> &mipmap, Real u, Real v, int level) {
            val_cc *      u_off  *      v_off;
 }
 
-/// Trilinear look of of a mipmap at (u, v, level)
+/// Trilinear lookup of of a mipmap at (u, v, level)
 template <typename T>
 inline T lookup(const Mipmap<T> &mipmap, Real u, Real v, Real level) {
     if (level <= 0) {
