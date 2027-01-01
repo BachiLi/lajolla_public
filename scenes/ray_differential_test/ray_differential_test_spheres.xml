@@ -13,7 +13,7 @@
         <film type="hdrfilm">
             <integer name="width" value="1025"/>
             <integer name="height" value="577"/>
-            <string name="filename" value="ray_differential_test.exr"/>
+            <string name="filename" value="ray_differential_test_spheres.exr"/>
             <!-- Disable pixel filter to test only the reflected textures. -->
             <rfilter type="box"><float name="width" value="0"/></rfilter>
         </film>
@@ -78,6 +78,6 @@
         <point name="center" x="0" y="5" z="0"/>
         <float name="radius" value="0.15"/>
         <bsdf type="diffuse"><rgb name="reflectance" value="0,0,0"/></bsdf>
-        <emitter type="area"><rgb name="radiance" value="60000,60000,60000"/></emitter>
+        <emitter type="area"><rgb name="radiance" value="55000,55000,55000"/></emitter>
     </shape>
 </scene>

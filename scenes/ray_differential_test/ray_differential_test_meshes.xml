@@ -1,0 +1,82 @@
+<scene version="0.5.0">
+    <integrator type="path">
+        <integer name="maxDepth" value="4"/>
+    </integrator>
+    <sensor type="perspective">
+        <float name="fov" value="35"/>
+        <transform name="toWorld">
+            <lookat origin="0, 0, 8" target="0, 0, 0" up="0, 1, 0"/>
+        </transform>
+        <sampler type="independent">
+            <integer name="sampleCount" value="16"/>
+        </sampler>
+        <film type="hdrfilm">
+            <integer name="width" value="1025"/>
+            <integer name="height" value="577"/>
+            <string name="filename" value="ray_differential_test_meshes.exr"/>
+            <!-- Disable pixel filter to test only the reflected textures. -->
+            <rfilter type="box"><float name="width" value="0"/></rfilter>
+        </film>
+    </sensor>
+
+    <!-- Reflector -->
+    <shape type="ply">
+        <string name="filename" value="bands.ply"/>
+        <transform name="toWorld"><translate x="-1.125"/></transform>
+        <bsdf type="roughplastic">
+            <rgb name="diffuseReflectance" value="0,0,0"/>
+            <rgb name="specularReflectance" value="1,1,1"/>
+            <float name="intIOR" value="50"/>
+            <float name="extIOR" value="1"/>
+            <float name="roughness" value="0.01"/>
+        </bsdf>
+    </shape>
+
+    <!-- Transmitter -->
+    <shape type="ply">
+        <string name="filename" value="bands.ply"/>
+        <transform name="toWorld"><translate x="1.125"/></transform>
+        <bsdf type="roughdielectric">
+            <float name="intIOR" value="1.5"/>
+            <float name="extIOR" value="1"/>
+            <float name="roughness" value="0.01"/>
+            <rgb name="specularReflectance" value="0,0,0"/>
+            <rgb name="specularTransmittance" value="1,1,1"/>
+        </bsdf>
+    </shape>
+
+    <!-- Behind the glass -->
+    <shape type="rectangle">
+        <transform name="toWorld">
+            <scale x="21" y="-21" z="1"/>
+            <translate x="2.5" z="-10"/>
+        </transform>
+        <bsdf type="diffuse">
+            <texture type="bitmap" name="reflectance">
+                <string name="filename" value="checkerboard.png"/>
+                <float name="uvscale" value="4"/>
+            </texture>
+        </bsdf>
+    </shape>
+
+    <!-- Behind the camera -->
+    <shape type="rectangle">
+        <transform name="toWorld">
+            <scale x="-30" y="-30" z="-1"/>
+            <translate x="0.08" z="8.5"/>
+        </transform>
+        <bsdf type="diffuse">
+            <texture type="bitmap" name="reflectance">
+                <string name="filename" value="checkerboard.png"/>
+                <float name="uvscale" value="4"/>
+            </texture>
+        </bsdf>
+    </shape>
+
+    <shape type="sphere">
+        <point name="center" x="0" y="5" z="0"/>
+        <float name="radius" value="0.15"/>
+        <bsdf type="diffuse"><rgb name="reflectance" value="0,0,0"/></bsdf>
+        <emitter type="area"><rgb name="radiance" value="55000,55000,55000"/></emitter>
+    </shape>
+</scene>

@@ -107,22 +107,22 @@ ShadingInfo compute_shading_info_op::operator()(const TriangleMesh &mesh) const 
     // Let's build duv/dst first. To be clearer, it is
     // [du/ds, du/dt]
     // [dv/ds, dv/dt]
-    Vector2 duvds = uvs[2] - uvs[0];
-    Vector2 duvdt = uvs[2] - uvs[1];
+    Vector2 duvds = uvs[1] - uvs[0];
+    Vector2 duvdt = uvs[2] - uvs[0];
+    Vector3 dpds = p1 - p0;
+    Vector3 dpdt = p2 - p0;
     // The inverse of this matrix is
     // (1/det) [ dv/dt, -du/dt]
     //         [-dv/ds,  du/ds]
     // where det = duds * dvdt - dudt * dvds
     Real det = duvds[0] * duvdt[1] - duvdt[0] * duvds[1];
-    Real dsdu =  duvdt[1] / det;
-    Real dtdu = -duvds[1] / det;
-    Real dsdv =  duvdt[0] / det;
-    Real dtdv = -duvds[0] / det;
     Vector3 dpdu, dpdv;
     if (fabs(det) > 1e-8f) {
+        Real dsdu =  duvdt[1] / det;
+        Real dtdu = -duvds[1] / det;
+        Real dsdv = -duvdt[0] / det;
+        Real dtdv =  duvds[0] / det;
         // Now we just need to do the matrix multiplication
-        Vector3 dpds = p2 - p0;
-        Vector3 dpdt = p2 - p1;
         dpdu = dpds * dsdu + dpdt * dtdu;
         dpdv = dpds * dsdv + dpdt * dtdv;
     } else {
@@ -134,35 +134,34 @@ ShadingInfo compute_shading_info_op::operator()(const TriangleMesh &mesh) const 
     // By default it is the geometry normal and we have zero curvature.
     Vector3 shading_normal = vertex.geometric_normal;
     Real mean_curvature = 0;
-    Vector3 tangent, bitangent;
     // However if we have vertex normals, that overrides the geometry normal.
     if (mesh.normals.size() > 0) {
         Vector3 n0 = mesh.normals[index[0]],
                 n1 = mesh.normals[index[1]],
                 n2 = mesh.normals[index[2]];
-        shading_normal = normalize(
-            (1 - vertex.st[0] - vertex.st[1]) * n0 + 
-                                vertex.st[0] * n1 +
-                                vertex.st[1] * n2);
-        // dpdu may not be orthogonal to shading normal:
-        // subtract the projection of shading_normal onto dpdu to make them orthogonal
-        tangent = normalize(dpdu - shading_normal * dot(shading_normal, dpdu));
-
-        // We want to compute dn/du & dn/dv for mean curvature.
-        // This is computed in a similar way to dpdu.
-        // dn/duv = dn/dst * dst/duv = dn/dst * (duv/dst)^{-1}
-        Vector3 dnds = n2 - n0;
-        Vector3 dndt = n2 - n1;
-        Vector3 dndu = dnds * dsdu + dndt * dtdu;
-        Vector3 dndv = dnds * dsdv + dndt * dtdv;
-        bitangent = normalize(cross(shading_normal, tangent));
-        mean_curvature = (dot(dndu, tangent) + 
-                          dot(dndv, bitangent)) / Real(2);
-    } else {
-        tangent = normalize(dpdu - shading_normal * dot(shading_normal, dpdu));
-        bitangent = normalize(cross(shading_normal, tangent));
+        Vector3 n = (1 - vertex.st[0] - vertex.st[1]) * n0 +
+                    vertex.st[0] * n1 + vertex.st[1] * n2;
+        Real len = length(n);
+        if (len > 0) {
+            shading_normal = n / len;
+            // Compute the derivative of shading normals
+            Vector3 N = cross(dpds, dpdt); // unnormalized geometric normal
+            Real area_sq = length_squared(N);
+            if (area_sq > 0) {
+                Vector3 grad_s = cross(dpdt, N) / area_sq;
+                Vector3 grad_t = cross(N, dpds) / area_sq;
+                // Differentiate normalization of the interpolated normal.
+                auto dN = [&](const Vector3 &dn) {
+                    return (dn - shading_normal * dot(shading_normal, dn)) / len;
+                };
+                mean_curvature = (dot(dN(n1 - n0), grad_s) +
+                                  dot(dN(n2 - n0), grad_t)) / 2;
+            }
+        }
     }
 
+    Vector3 tangent = normalize(dpdu - shading_normal * dot(shading_normal, dpdu));
+    Vector3 bitangent = normalize(cross(shading_normal, tangent));
     Frame shading_frame(tangent, bitangent, shading_normal);
     return ShadingInfo{uv, shading_frame, mean_curvature,
                        max(length(dpdu), length(dpdv)) /* inv_uv_size */};
