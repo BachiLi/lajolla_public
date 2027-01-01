@@ -57,12 +57,9 @@ Real pdf_point_on_light(const Light &light,
                         const Scene &scene);
 
 /// Given a viewing direction pointing outwards from the light, and a point on the light,
-/// compute the emission of the light. We also need the "footprint" of the ray
-/// for texture filtering. For finite position, view_footprint stores (approximatedly) du/dx
-/// and for infinite direction (e.g., envmap), view_footprint stores the approximated ddir/dx.
+/// compute the emission of the light.
 Spectrum emission(const Light &light,
                   const Vector3 &view_dir,
-                  Real view_footprint,
                   const PointAndNormal &point_on_light,
                   const Scene &scene);
 

@@ -55,21 +55,9 @@ Spectrum emission_op::operator()(const Envmap &light) const {
         uv[0] += 1;
     }
 
-    // For envmap, view_footprint stores (approximatedly) d view_dir / dx
-    // We want to convert it to du/dx -- we do it by computing (d dir / dx) * (d u / d dir)
-    // To do this we differentiate through the process above:
-    
-    // We abbrevite local_dir as w
-    Vector3 w = local_dir;
-    Real dudwx = -w.z / (w.x * w.x + w.z * w.z);
-    Real dudwz = w.x / (w.x * w.x + w.z * w.z);
-    Real dvdwy = -1 / sqrt(std::max(1 - w.y * w.y, Real(0)));
-    // We only want to know the length of dudw & dvdw
-    // The local coordinate transformation is length preserving,
-    // so we don't need to differentiate through it.
-    Real footprint = min(sqrt(dudwx * dudwx + dudwz * dudwz), dvdwy);
-
-    return eval(light.values, uv, footprint, scene.texture_pool) * light.scale;
+    // We don't filter environment maps since it's tricky
+    // to get it right for both next event estimation & BSDF sampling
+    return eval(light.values, uv, Real(0), scene.texture_pool) * light.scale;
 }
 
 void init_sampling_dist_op::operator()(Envmap &light) const {

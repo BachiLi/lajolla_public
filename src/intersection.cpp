@@ -96,7 +96,6 @@ Spectrum emission(const PathVertex &v,
     const Light &light = scene.lights[light_id];
     return emission(light,
                     view_dir,
-                    v.uv_screen_size,
                     PointAndNormal{v.position, v.geometric_normal},
                     scene);
 }

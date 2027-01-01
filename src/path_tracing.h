@@ -20,7 +20,6 @@ Spectrum path_tracing(const Scene &scene,
             const Light &envmap = get_envmap(scene);
             return emission(envmap,
                             -ray.dir, // pointing outwards from light
-                            ray_diff.spread,
                             PointAndNormal{}, // dummy parameter for envmap
                             scene);
         }
@@ -166,12 +165,11 @@ Spectrum path_tracing(const Scene &scene,
                 Spectrum f = eval(mat, dir_view, dir_light, vertex, scene.texture_pool);
 
                 // Evaluate the emission
-                // We set the footprint to zero since it is not fully clear how
-                // to set it in this case.
+                // Note that we don't filter environment map because it's tricky to do so.
                 // One way is to use a roughness based heuristics, but we have multi-layered BRDFs.
                 // See "Real-time Shading with Filtered Importance Sampling" from Colbert et al.
-                // for the roughness based heuristics.
-                Spectrum L = emission(light, -dir_light, Real(0), point_on_light, scene);
+                // for the roughness based heuristics. 
+                Spectrum L = emission(light, -dir_light, point_on_light, scene);
 
                 // C1 is just a product of all of them!
                 C1 = G * f * L;
@@ -289,7 +287,6 @@ Spectrum path_tracing(const Scene &scene,
             const Light &light = get_envmap(scene);
             Spectrum L = emission(light,
                                   -dir_bsdf, // pointing outwards from light
-                                  ray_diff.spread,
                                   PointAndNormal{}, // dummy parameter for envmap
                                   scene);
             Spectrum C2 = G * f * L;

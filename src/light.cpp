@@ -35,7 +35,6 @@ struct emission_op {
 
     const Vector3 &view_dir;
     const PointAndNormal &point_on_light;
-    Real view_footprint;
     const Scene &scene;
 };
 
@@ -70,10 +69,9 @@ Real pdf_point_on_light(const Light &light,
 
 Spectrum emission(const Light &light,
                   const Vector3 &view_dir,
-                  Real view_footprint,
                   const PointAndNormal &point_on_light,
                   const Scene &scene) {
-    return std::visit(emission_op{view_dir, point_on_light, view_footprint, scene}, light);
+    return std::visit(emission_op{view_dir, point_on_light, scene}, light);
 }
 
 void init_sampling_dist(Light &light, const Scene &scene) {
