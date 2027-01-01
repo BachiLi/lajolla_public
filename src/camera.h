@@ -17,6 +17,7 @@ struct Camera {
 
     Matrix4x4 sample_to_cam, cam_to_sample;
     Matrix4x4 cam_to_world, world_to_cam;
+    Real fov;
     int width, height;
     Filter filter;
 
@@ -27,3 +28,6 @@ struct Camera {
 /// generate a camera ray.
 Ray sample_primary(const Camera &camera,
                    const Vector2 &screen_pos);
+
+RayDifferential init_ray_differential(const Camera &camera,
+                                      const Ray &ray);

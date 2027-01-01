@@ -25,7 +25,7 @@ Image3 aux_render(const Scene &scene) {
         for (int y = y0; y < y1; y++) {
             for (int x = x0; x < x1; x++) {
                 Ray ray = sample_primary(scene.camera, Vector2((x + Real(0.5)) / w, (y + Real(0.5)) / h));
-                RayDifferential ray_diff = init_ray_differential(w, h);
+                RayDifferential ray_diff = init_ray_differential(scene.camera, ray);
                 if (std::optional<PathVertex> vertex = intersect(scene, ray, ray_diff)) {
                     Real dist = distance(vertex->position, ray.org);
                     Vector3 color{0, 0, 0};

@@ -3,6 +3,7 @@
 #include "lajolla.h"
 #include "vector.h"
 
+struct Camera;
 struct PathVertex;
 
 /// Your typical Ray data structure!
@@ -32,9 +33,6 @@ struct RayDifferential {
 };
 
 /// These functions propagate the ray differential information.
-inline RayDifferential init_ray_differential(int w, int h) {
-    return RayDifferential{Real(0), Real(0.25) / max(w, h)};
-}
 
 /// Update the radius (dp/dx) of a ray differential by propagating it over a distance.
 inline Real transfer(const RayDifferential &r, Real dist) {
@@ -42,25 +40,38 @@ inline Real transfer(const RayDifferential &r, Real dist) {
 }
 
 /// Update the spread (dd/dx) of a ray differential by scattering over a reflective surface.
+/// Note that we use a roughness-based heuristic to estimate the thread by blending
+/// between a pure specular spread and a flat 0.2 spread (diff_spread)
 inline Real reflect(const RayDifferential &r,
                     Real mean_curvature,
                     Real roughness) {
     Real spec_spread = r.spread + 2 * mean_curvature * r.radius;
-    Real diff_spread = Real(0.2);
-    return fmax(spec_spread * (1 - roughness) + diff_spread * roughness, Real(0));
+    Real diff_spread = copysign(Real(0.2), r.radius);
+    Real alpha = roughness * roughness;
+    return spec_spread * (1 - alpha) + diff_spread * alpha;
 }
 
 /// Update the spread (dd/dx) of a ray differential by scattering over a refractive surface.
 /// The Renderman reference https://graphics.pixar.com/library/RendermanTog2018/paper.pdf
 /// did not specify how they propagate ray differentials through the refraction.
-/// We simply guess a formula here: when eta == 1, the spread & radius should not change.
-/// High eta makes ray more concentrated and reduces the spread, and vice versa.
-/// so we simply divide everything by eta.
+/// We can derive this from Snell's law.
+/// Since sin(theta_i) = eta * sin(theta_o)
+/// from small angle approximation we have
+/// theta_o \approx 1/eta theta_i
+/// Hence, denoting spread as s, we have
+/// s' + kappa * r = 1/eta * (s + kappa * r)
+/// where kappa is the mean curvature
+/// Rearranging we have
+/// s' = 1/eta * s + (1/eta - 1) kappa * r
 inline Real refract(const RayDifferential &r,
                     Real mean_curvature,
                     Real eta,
                     Real roughness) {
-    Real spec_spread = (r.spread + 2 * mean_curvature * r.radius) / eta;
-    Real diff_spread = Real(0.2);
-    return fmax(spec_spread * (1 - roughness) + diff_spread * roughness, Real(0));
+    Real q = 1 / eta;
+    Real spec_spread = q * r.spread +
+                       (q - 1) * mean_curvature * r.radius;
+    Real diff_spread = copysign(Real(0.2), r.radius);
+    Real alpha = min(Real(1),
+        fabs(q - 1) * roughness * roughness);
+    return spec_spread * (1 - alpha) + diff_spread * alpha;
 }

@@ -11,7 +11,7 @@ Camera::Camera(const Matrix4x4 &cam_to_world,
                int medium_id)
     : cam_to_world(cam_to_world),
       world_to_cam(inverse(cam_to_world)),
-      width(width), height(height),
+      fov(fov), width(width), height(height),
       filter(filter), medium_id(medium_id) {
     Real aspect = (Real)width / (Real)height;
     cam_to_sample = scale(Vector3(-Real(0.5), -Real(0.5) * aspect, Real(1.0))) *
@@ -44,4 +44,14 @@ Ray sample_primary(const Camera &camera,
                // the last normalize might not be necessary
                normalize(xform_vector(camera.cam_to_world, dir)),
                Real(0), infinity<Real>()};
+}
+
+RayDifferential init_ray_differential(const Camera &camera,
+                                      const Ray &ray) {
+    Real pixel_size = 2 * tan(radians(camera.fov) / 2) / camera.width;
+    Vector3 d = xform_vector(camera.world_to_cam, ray.dir);
+    Real scale = pixel_size * fabs(d.z);
+    Real dddx = scale * sqrt(d.y * d.y + d.z * d.z);
+    Real dddy = scale * sqrt(d.x * d.x + d.z * d.z);
+    return RayDifferential{Real(0), Real(0.25) * (dddx + dddy) / 2};
 }

@@ -11,7 +11,7 @@ Spectrum path_tracing(const Scene &scene,
     Vector2 screen_pos((x + next_pcg32_real<Real>(rng)) / w,
                        (y + next_pcg32_real<Real>(rng)) / h);
     Ray ray = sample_primary(scene.camera, screen_pos);
-    RayDifferential ray_diff = init_ray_differential(w, h);
+    RayDifferential ray_diff = init_ray_differential(scene.camera, ray);
 
     std::optional<PathVertex> vertex_ = intersect(scene, ray, ray_diff);
     if (!vertex_) {
@@ -224,6 +224,7 @@ Spectrum path_tracing(const Scene &scene,
         const BSDFSampleRecord &bsdf_sample = *bsdf_sample_;
         Vector3 dir_bsdf = bsdf_sample.dir_out;
         // Update ray differentials & eta_scale
+        ray_diff.radius = vertex.ray_radius;
         if (bsdf_sample.eta == 0) {
             ray_diff.spread = reflect(ray_diff, vertex.mean_curvature, bsdf_sample.roughness);
         } else {
@@ -234,7 +235,7 @@ Spectrum path_tracing(const Scene &scene,
         // Trace a ray towards bsdf_dir. Note that again we have
         // to have an "epsilon" tnear to prevent self intersection.
         Ray bsdf_ray{vertex.position, dir_bsdf, get_intersection_epsilon(scene), infinity<Real>()};
-        std::optional<PathVertex> bsdf_vertex = intersect(scene, bsdf_ray);
+        std::optional<PathVertex> bsdf_vertex = intersect(scene, bsdf_ray, ray_diff);
 
         // To update current_path_throughput
         // we need to multiply G(v_{i}, v_{i+1}) * f(v_{i-1}, v_{i}, v_{i+1}) to it

@@ -74,7 +74,6 @@
         </bsdf>
     </shape>
 
-    <!-- One small, bright spherical source lights both targets. -->
     <shape type="sphere">
         <point name="center" x="0" y="5" z="0"/>
         <float name="radius" value="0.15"/>

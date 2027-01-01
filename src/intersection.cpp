@@ -54,7 +54,7 @@ std::optional<PathVertex> intersect(const Scene &scene,
     vertex.ray_radius = transfer(ray_diff, distance(ray.org, vertex.position));
     // vertex.ray_radius stores approximatedly dp/dx, 
     // we get uv_screen_size (du/dx) using (dp/dx)/(dp/du)
-    vertex.uv_screen_size = vertex.ray_radius / shading_info.inv_uv_size;
+    vertex.uv_screen_size = fabs(vertex.ray_radius) / shading_info.inv_uv_size;
 
     // Flip the geometry normal to the same direction as the shading normal
     if (dot(vertex.geometric_normal, vertex.shading_frame.n) < 0) {
