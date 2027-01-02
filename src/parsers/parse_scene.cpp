@@ -1046,6 +1046,36 @@ std::tuple<std::string /* ID */, Material> parse_bsdf(
             }
         }
         return std::make_tuple(id, DisneyMetal{base_color, roughness, anisotropic});
+    } else if (type == "disneyglintymetal") {
+        Texture<Spectrum> base_color =
+            make_constant_spectrum_texture(fromRGB(Vector3{0.5, 0.5, 0.5}));
+        Texture<Real> roughness =
+            make_constant_float_texture(Real(0.5));
+        Texture<Real> anisotropic =
+            make_constant_float_texture(Real(0.0));
+        Real glint_density = 100000;
+        Real glint_roughness = 0.01;
+        for (auto child : node.children()) {
+            std::string name = child.attribute("name").value();
+            if (name == "baseColor" || name == "base_color") {
+                base_color = parse_spectrum_texture(
+                    child, texture_map, texture_pool, default_map);
+            } else if (name == "roughness") {
+                roughness = parse_float_texture(
+                    child, texture_map, texture_pool, default_map);
+            } else if (name == "anisotropic") {
+                anisotropic = parse_float_texture(
+                    child, texture_map, texture_pool, default_map);
+            } else if (name == "glint_density") {
+                glint_density = parse_float(
+                    child.attribute("value").value(), default_map);
+            } else if (name == "glint_roughness") {
+                glint_roughness = parse_float(
+                    child.attribute("value").value(), default_map);
+            }
+        }
+        return std::make_tuple(id, DisneyGlintyMetal{
+            base_color, roughness, anisotropic, glint_density, glint_roughness});
     } else if (type == "disneyglass") {
         Texture<Spectrum> base_color = make_constant_spectrum_texture(fromRGB(Vector3{0.5, 0.5, 0.5}));
         Texture<Real> roughness = make_constant_float_texture(Real(0.5));

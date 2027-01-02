@@ -59,6 +59,17 @@ struct DisneyMetal {
     Texture<Real> anisotropic;
 };
 
+/// For homework 1: a glinty version of DisneyMetal.
+struct DisneyGlintyMetal {
+    Texture<Spectrum> base_color;
+    Texture<Real> roughness;
+    Texture<Real> anisotropic;
+    // number of microfacets per unit UV area
+    Real glint_density;
+    Real glint_roughness;
+};
+
+
 /// For homework 1: the transmissive component of the Disney BRDF.
 struct DisneyGlass {
     Texture<Spectrum> base_color;
