@@ -69,7 +69,6 @@ struct DisneyGlintyMetal {
     Real glint_roughness;
 };
 
-
 /// For homework 1: the transmissive component of the Disney BRDF.
 struct DisneyGlass {
     Texture<Spectrum> base_color;
@@ -115,6 +114,7 @@ using Material = std::variant<Lambertian,
                               RoughDielectric,
                               DisneyDiffuse,
                               DisneyMetal,
+                              DisneyGlintyMetal,
                               DisneyGlass,
                               DisneyClearcoat,
                               DisneySheen,

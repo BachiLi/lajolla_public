@@ -1053,7 +1053,7 @@ std::tuple<std::string /* ID */, Material> parse_bsdf(
             make_constant_float_texture(Real(0.5));
         Texture<Real> anisotropic =
             make_constant_float_texture(Real(0.0));
-        Real glint_density = 100000;
+        Real glint_density = 10000000;
         Real glint_roughness = 0.01;
         for (auto child : node.children()) {
             std::string name = child.attribute("name").value();

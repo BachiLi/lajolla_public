@@ -11,11 +11,17 @@ inline Vector3 sample_cos_hemisphere(const Vector2 &rnd_param) {
 }
 
 struct eval_op {
+    // A better way is to use a template like
+    // template <typename B>
+    // Spectrum operator()(const B &bsdf) const;
+    // but I don't want to introduce yet another language mechanism to lajolla
+    // The price is that we have to manually maintain the list of all BSDFs
     Spectrum operator()(const Lambertian &bsdf) const;
     Spectrum operator()(const RoughPlastic &bsdf) const;
     Spectrum operator()(const RoughDielectric &bsdf) const;
     Spectrum operator()(const DisneyDiffuse &bsdf) const;
     Spectrum operator()(const DisneyMetal &bsdf) const;
+    Spectrum operator()(const DisneyGlintyMetal &bsdf) const;
     Spectrum operator()(const DisneyGlass &bsdf) const;
     Spectrum operator()(const DisneyClearcoat &bsdf) const;
     Spectrum operator()(const DisneySheen &bsdf) const;
@@ -34,6 +40,7 @@ struct pdf_sample_bsdf_op {
     Real operator()(const RoughDielectric &bsdf) const;
     Real operator()(const DisneyDiffuse &bsdf) const;
     Real operator()(const DisneyMetal &bsdf) const;
+    Real operator()(const DisneyGlintyMetal &bsdf) const;
     Real operator()(const DisneyGlass &bsdf) const;
     Real operator()(const DisneyClearcoat &bsdf) const;
     Real operator()(const DisneySheen &bsdf) const;
@@ -52,6 +59,7 @@ struct sample_bsdf_op {
     std::optional<BSDFSampleRecord> operator()(const RoughDielectric &bsdf) const;
     std::optional<BSDFSampleRecord> operator()(const DisneyDiffuse &bsdf) const;
     std::optional<BSDFSampleRecord> operator()(const DisneyMetal &bsdf) const;
+    std::optional<BSDFSampleRecord> operator()(const DisneyGlintyMetal &bsdf) const;
     std::optional<BSDFSampleRecord> operator()(const DisneyGlass &bsdf) const;
     std::optional<BSDFSampleRecord> operator()(const DisneyClearcoat &bsdf) const;
     std::optional<BSDFSampleRecord> operator()(const DisneySheen &bsdf) const;
@@ -71,6 +79,7 @@ struct get_texture_op {
     TextureSpectrum operator()(const RoughDielectric &bsdf) const;
     TextureSpectrum operator()(const DisneyDiffuse &bsdf) const;
     TextureSpectrum operator()(const DisneyMetal &bsdf) const;
+    TextureSpectrum operator()(const DisneyGlintyMetal &bsdf) const;
     TextureSpectrum operator()(const DisneyGlass &bsdf) const;
     TextureSpectrum operator()(const DisneyClearcoat &bsdf) const;
     TextureSpectrum operator()(const DisneySheen &bsdf) const;
@@ -82,6 +91,7 @@ struct get_texture_op {
 #include "materials/roughdielectric.inl"
 #include "materials/disney_diffuse.inl"
 #include "materials/disney_metal.inl"
+#include "materials/disney_glinty_metal.inl"
 #include "materials/disney_glass.inl"
 #include "materials/disney_clearcoat.inl"
 #include "materials/disney_sheen.inl"
