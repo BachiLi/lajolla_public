@@ -82,7 +82,9 @@ inline Real smith_masking_gtr2(const Vector3 &v_local, Real roughness) {
 
 /// See "Sampling the GGX Distribution of Visible Normals", Heitz, 2018.
 /// https://jcgt.org/published/0007/04/01/
-inline Vector3 sample_visible_normals(const Vector3 &local_dir_in, Real alpha, const Vector2 &rnd_param) {
+inline Vector3 sample_visible_normals(const Vector3 &local_dir_in,
+                                      Real alpha,
+                                      const Vector2 &rnd_param) {
     // The incoming direction is in the "ellipsodial configuration" in Heitz's paper
     if (local_dir_in.z < 0) {
         // Ensure the input is on top of the surface.
@@ -106,7 +108,18 @@ inline Vector3 sample_visible_normals(const Vector3 &local_dir_in, Real alpha, c
     Vector3 disk_N{t1, t2, sqrt(max(Real(0), 1 - t1*t1 - t2*t2))};
 
     // Reprojection onto hemisphere -- we get our sampled normal in hemisphere space.
-    Frame hemi_frame(hemi_dir_in);
+    // Note that we cannot use the default constructor of Frame
+    // because Heitz's sampler assumes a very particular coordinate frame
+    // Hence we need to implement a specialized version of coordinate_system
+    // here.
+    Vector3 tangent = cross(Vector3{0, 0, 1}, hemi_dir_in);
+    if (dot(tangent, tangent) > Real(1e-6)) {
+        tangent = normalize(tangent);
+    } else {
+        tangent = Vector3{1, 0, 0};
+    }
+    Vector3 bitangent = cross(hemi_dir_in, tangent);
+    Frame hemi_frame(tangent, bitangent, hemi_dir_in);
     Vector3 hemi_N = to_world(hemi_frame, disk_N);
 
     // Transforming the normal back to the ellipsoid configuration
