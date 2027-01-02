@@ -113,7 +113,7 @@ inline Vector3 sample_visible_normals(const Vector3 &local_dir_in,
     // Hence we need to implement a specialized version of coordinate_system
     // here.
     Vector3 tangent = cross(Vector3{0, 0, 1}, hemi_dir_in);
-    if (dot(tangent, tangent) > Real(1e-6)) {
+    if (dot(tangent, tangent) > 0) {
         tangent = normalize(tangent);
     } else {
         tangent = Vector3{1, 0, 0};
