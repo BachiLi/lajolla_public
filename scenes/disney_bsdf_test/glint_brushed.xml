@@ -1,0 +1,351 @@
+<scene version="0.5.0">
+    <integrator type="path">
+        <integer name="maxDepth" value="2"/>
+    </integrator>
+    <sensor type="perspective">
+        <float name="fov" value="18.9"/>
+        <transform name="toWorld">
+            <lookat origin="0, 0, 6.5" target="0, 0, 0" up="0, 1, 0"/>
+        </transform>
+        <sampler type="independent">
+            <integer name="sampleCount" value="256"/>
+        </sampler>
+        <film type="hdrfilm">
+            <integer name="width" value="720"/>
+            <integer name="height" value="720"/>
+            <rfilter type="gaussian">
+                <float name="width" value="1"/>
+            </rfilter>
+        </film>
+    </sensor>
+    <shape type="obj">
+        <string name="filename" value="meshes/brushed-inset.obj"/>
+        <bsdf type="disneyglintymetal">
+            <rgb name="baseColor" value="0.88, 0.88, 0.88"/>
+            <float name="roughness" value="0.114"/>
+            <float name="anisotropic" value="1"/>
+            <float name="glint_density" value="1000000"/>
+            <float name="glint_roughness" value="0.102"/>
+        </bsdf>
+    </shape>
+    <shape type="obj">
+        <string name="filename" value="meshes/brushed-front.obj"/>
+        <bsdf type="disneyglintymetal">
+            <rgb name="baseColor" value="0.88, 0.88, 0.88"/>
+            <float name="roughness" value="0.218"/>
+            <float name="anisotropic" value="1"/>
+            <float name="glint_density" value="1000000"/>
+            <float name="glint_roughness" value="0.169"/>
+        </bsdf>
+    </shape>
+    <shape type="obj">
+        <string name="filename" value="meshes/brushed-ring.obj"/>
+        <bsdf type="disneyglintymetal">
+            <rgb name="baseColor" value="0.88, 0.88, 0.88"/>
+            <float name="roughness" value="0.198"/>
+            <float name="anisotropic" value="1"/>
+            <float name="glint_density" value="1000000"/>
+            <float name="glint_roughness" value="0.16"/>
+        </bsdf>
+    </shape>
+    <shape type="obj">
+        <string name="filename" value="meshes/brushed-rear.obj"/>
+        <bsdf type="disneyglintymetal">
+            <rgb name="baseColor" value="0.88, 0.88, 0.88"/>
+            <float name="roughness" value="0.239"/>
+            <float name="anisotropic" value="1"/>
+            <float name="glint_density" value="1000000"/>
+            <float name="glint_roughness" value="0.193"/>
+        </bsdf>
+    </shape>
+    <shape type="obj">
+        <string name="filename" value="meshes/brushed-grooves.obj"/>
+        <bsdf type="disneyglintymetal">
+            <rgb name="baseColor" value="0.88, 0.88, 0.88"/>
+            <float name="roughness" value="0.192"/>
+            <float name="anisotropic" value="0.99"/>
+            <float name="glint_density" value="1000000"/>
+            <float name="glint_roughness" value="0.147"/>
+        </bsdf>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.7969091" y="1.88913706" z="-0.287202234"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="137.455132, 129.207824, 98.9676952"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.81634782" y="1.78604738" z="-0.263926746"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="136.15158, 127.982485, 98.0291373"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.83578653" y="1.68295771" z="-0.240651259"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="134.896268, 126.802492, 97.1253129"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.85522525" y="1.57986804" z="-0.217375771"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="133.689197, 125.667845, 96.2562218"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.87466396" y="1.47677836" z="-0.194100283"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="132.530367, 124.578545, 95.4218642"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.89410268" y="1.37368869" z="-0.170824796"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="131.419778, 123.534591, 94.6222399"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.91354139" y="1.27059902" z="-0.147549308"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="130.357429, 122.535984, 93.8573491"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.93298011" y="1.16750934" z="-0.12427382"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="129.343322, 121.582722, 93.1271916"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.95241883" y="1.06441967" z="-0.100998333"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="128.377455, 120.674808, 92.4317676"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.97185754" y="0.961329998" z="-0.0777228449"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="127.459829, 119.812239, 91.771077"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.99129626" y="0.858240325" z="-0.0544473572"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="126.590444, 118.995017, 91.1451198"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.01073497" y="0.755150651" z="-0.0311718695"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="125.7693, 118.223142, 90.553896"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.03017369" y="0.652060978" z="-0.00789638179"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="124.996397, 117.496613, 89.9974055"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.0496124" y="0.548971305" z="0.0153791059"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="124.271734, 116.81543, 89.4756485"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.06905112" y="0.445881631" z="0.0386545936"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="123.595312, 116.179594, 88.9886249"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.08848983" y="0.342791958" z="0.0619300813"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="122.967132, 115.589104, 88.5363347"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.10792855" y="0.239702285" z="0.085205569"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="122.387192, 115.04396, 88.1187779"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.12736726" y="0.136612612" z="0.108481057"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="121.855492, 114.544163, 87.7359546"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.14680598" y="0.0335229382" z="0.131756544"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="121.372034, 114.089712, 87.3878646"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.1662447" y="-0.0695667351" z="0.155032032"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="120.936817, 113.680608, 87.074508"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.18568341" y="-0.172656408" z="0.17830752"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="120.54984, 113.31685, 86.7958848"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="2.20512213" y="-0.275746082" z="0.201583007"/>
+        <float name="radius" value="0.016"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="120.211104, 112.998438, 86.5519951"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="-1.24022049" y="-1.73630868" z="4.26443588"/>
+        <float name="radius" value="0.077"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="82.1753827, 263.581416, 337.229165"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="-4.41696489" y="1.46480979" z="-1.35419"/>
+        <float name="radius" value="0.095"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="221.727084, 254.334008, 286.940932"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="-2.38796668" y="3.55541706" z="3.25298537"/>
+        <float name="radius" value="0.061"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="363.776617, 415.744705, 450.390097"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="-0.152713401" y="4.42868863" z="-2.41996028"/>
+        <float name="radius" value="0.091"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="512.417031, 439.214598, 333.47775"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="1.3524976" y="3.65969938" z="-2.39109599"/>
+        <float name="radius" value="0.15"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="197.355313, 175.426944, 124.260752"/>
+        </emitter>
+    </shape>
+    <shape type="sphere">
+        <point name="center" x="3.0462029" y="-2.92058628" z="-0.774290693"/>
+        <float name="radius" value="0.093"/>
+        <bsdf type="diffuse">
+            <rgb name="reflectance" value="0, 0, 0"/>
+        </bsdf>
+        <emitter type="area">
+            <rgb name="radiance" value="277.108832, 256.955462, 176.341984"/>
+        </emitter>
+    </shape>
+</scene>

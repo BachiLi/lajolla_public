@@ -16,9 +16,9 @@
 		<bsdf type="disneyglintymetal">
 			<rgb name="baseColor" value="0.82 0.67 0.16"/>
 			<float name="roughness" value="0.2"/>
-			<float name="anisotropic" value="0.8"/>
-			<float name="glint_density" value="10000000"/>
-			<float name="glint_roughness" value="0.01"/>
+			<float name="anisotropic" value="0.0"/>
+			<float name="glint_density" value="1000000"/>
+			<float name="glint_roughness" value="0.208"/>
 		</bsdf>
 	</shape>
 
@@ -31,7 +31,7 @@
 		</transform>
 
 		<sampler type="independent">
-			<integer name="sampleCount" value="256"/>
+			<integer name="sampleCount" value="2048"/>
 		</sampler>
 
 		<film type="hdrfilm" id="film">
